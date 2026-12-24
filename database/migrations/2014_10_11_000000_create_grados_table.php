@@ -13,7 +13,8 @@ return new class extends Migration
     {
         Schema::create('grados', function (Blueprint $table) {
             $table->id();
-            $table->string('nombre_grado', 100)->unique(); // Nombre del grado (Prekinder, Kinder, etc.)
+            $table->string('nombre_grado', 100)->unique(); // PRE-KINDER, KINDER, ...
+            $table->decimal('costo_matricula', 8, 2)->default(0);
             $table->timestamps();
         });
     }

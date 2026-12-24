@@ -1,163 +1,106 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr" class="h-full bg-gray-50 dark:bg-gray-900">
+@extends('layouts.base')
 
-<head>
-    <script>
-        (function () {
-            if (localStorage.getItem('dir') === 'rtl') document.documentElement.setAttribute('dir', 'rtl');
-        })();
-    </script>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
+@section('body')
+    @php
+        $usuario = auth()->user();
+        $sinLeer = $usuario->unreadNotifications()->count();
+        $recientes = $usuario->notifications()->limit(5)->get();
+        $mensajesNuevos = $usuario->threadsWithNewMessages()->count();
+    @endphp
 
-    @include('layouts.head-meta')
+    <div x-data class="min-h-screen">
+        <div x-show="$store.menu.movil" x-cloak @click="$store.menu.movil = false" class="fixed inset-0 z-40 bg-black/40 xl:hidden"></div>
 
-    <!-- Scripts -->
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+        <aside class="menu-lateral fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col border-r border-gray-200 bg-white transition-transform duration-200 xl:translate-x-0"
+            :class="{ 'max-xl:translate-x-0': $store.menu.movil }">
+            <a href="{{ route('dashboard') }}" class="flex h-20 items-center justify-center border-b border-gray-100 px-4">
+                <img src="{{ \App\Models\Ajuste::logo('logo_principal') }}" alt="Chiara Lubich Academy" class="max-h-14 max-w-full object-contain">
+            </a>
+            <nav class="flex-1 space-y-5 overflow-y-auto p-3">
+                @foreach (\App\Helpers\MenuHelper::grupos($usuario) as $grupo => $items)
+                    <div>
+                        <p class="mb-1 px-3 text-xs font-semibold tracking-wide text-gray-400 uppercase">{{ $grupo }}</p>
+                        @foreach ($items as [$nombre, $ruta, $icono])
+                            @php
+                                $activo = str_ends_with($ruta, '.index') && $ruta !== 'mensajes.index'
+                                    ? request()->routeIs(\Illuminate\Support\Str::beforeLast($ruta, '.').'.*')
+                                    : request()->routeIs($ruta);
+                            @endphp
+                            <a href="{{ route($ruta) }}" @class(['enlace-menu', 'activo' => $activo])>
+                                <x-app.icono :nombre="$icono" />
+                                <span class="flex-1">{{ $nombre }}</span>
+                                @if ($ruta === 'mensajes.index' && $mensajesNuevos)
+                                    <span class="insignia insignia-amarillo">{{ $mensajesNuevos }}</span>
+                                @endif
+                            </a>
+                        @endforeach
+                    </div>
+                @endforeach
+            </nav>
+        </aside>
 
-    <!-- Theme Store -->
-    <style>
-        [x-cloak] {
-            display: none !important;
-        }
-    </style>
-    <!-- Theme Store -->
-    <script>
-        document.addEventListener('alpine:init', () => {
-            Alpine.store('theme', {
-                init() {
-                    const savedTheme = localStorage.getItem('theme');
-                    this.theme = savedTheme === 'dark' ? 'dark' : 'light';
-                    this.updateTheme();
-                },
-                theme: 'light',
-                resolvedTheme: 'light',
-                set(value) {
-                    value = value === 'dark' ? 'dark' : 'light';
-                    this.theme = value;
-                    localStorage.setItem('theme', value);
-                    this.updateTheme();
-                    window.dispatchEvent(new CustomEvent('theme-changed', { detail: value }));
-                },
-                toggle() {
-                    this.set(this.resolvedTheme === 'dark' ? 'light' : 'dark');
-                },
-                updateTheme() {
-                    const html = document.documentElement;
-                    const isDark = this.theme === 'dark';
-                    if (isDark) {
-                        html.classList.add('dark');
-                    } else {
-                        html.classList.remove('dark');
-                    }
+        <div class="contenido-principal transition-[padding] duration-200 xl:pl-64">
+            <header class="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-gray-200 bg-white px-4 md:px-6">
+                <button type="button" class="btn btn-secundario px-2.5" @click="$store.menu.alternar()" aria-label="Abrir o cerrar el menú">
+                    <x-app.icono nombre="menu" />
+                </button>
 
-                    this.resolvedTheme = isDark ? 'dark' : 'light';
-                    html.setAttribute('data-color-scheme', this.resolvedTheme);
-                    html.dataset['theme'] = this.resolvedTheme;
-                    html.style.colorScheme = this.resolvedTheme;
-                    if (document.body) {
-                        document.body.dataset['theme'] = this.resolvedTheme;
-                        document.body.style.colorScheme = this.resolvedTheme;
-                    }
-                }
-            });
+                <div class="flex items-center gap-2">
+                    <div class="relative" x-data="{ abierto: false }" @click.outside="abierto = false">
+                        <button type="button" class="btn btn-secundario relative px-2.5" @click="abierto = !abierto" aria-label="Notificaciones">
+                            <x-app.icono nombre="campana" />
+                            @if ($sinLeer)
+                                <span class="absolute -top-1.5 -right-1.5 rounded-full bg-acento-500 px-1.5 text-xs font-semibold text-white">{{ $sinLeer }}</span>
+                            @endif
+                        </button>
+                        <div x-show="abierto" x-cloak class="absolute right-0 mt-2 w-80 max-w-[85vw] rounded-xl border border-gray-200 bg-white shadow-lg">
+                            <div class="flex items-center justify-between border-b border-gray-100 px-4 py-2.5">
+                                <span class="titulo-seccion">Notificaciones</span>
+                                @if ($sinLeer)
+                                    <form method="POST" action="{{ route('notificaciones.leer-todas') }}">
+                                        @csrf
+                                        <button class="cursor-pointer text-xs text-brand-600">Marcar leídas</button>
+                                    </form>
+                                @endif
+                            </div>
+                            @forelse ($recientes as $aviso)
+                                <a href="{{ route('notificaciones.abrir', $aviso->id) }}" class="block border-b border-gray-50 px-4 py-2.5 hover:bg-gray-50">
+                                    <p @class(['text-sm', 'font-semibold' => ! $aviso->read_at])>{{ $aviso->data['titulo'] }}</p>
+                                    <p class="text-xs text-gray-500">{{ $aviso->data['mensaje'] }} · {{ $aviso->created_at->diffForHumans() }}</p>
+                                </a>
+                            @empty
+                                <p class="px-4 py-6 text-center text-sm text-gray-500">No tiene notificaciones.</p>
+                            @endforelse
+                            <a href="{{ route('notificaciones.index') }}" class="block px-4 py-2.5 text-center text-sm font-medium text-brand-600">Ver todas</a>
+                        </div>
+                    </div>
 
-            Alpine.store('sidebar', {
-                isExpanded: false,
-                isMobileOpen: false,
-                isHovered: false,
+                    <div class="relative" x-data="{ abierto: false }" @click.outside="abierto = false">
+                        <button type="button" class="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1 hover:bg-gray-50" @click="abierto = !abierto">
+                            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-500 text-sm font-semibold text-white">{{ mb_strtoupper(mb_substr($usuario->name, 0, 1).mb_substr($usuario->apellido, 0, 1)) }}</span>
+                            <span class="hidden text-left sm:block">
+                                <span class="block text-sm font-medium">{{ $usuario->nombreCompleto() }}</span>
+                                <span class="block text-xs text-gray-500">{{ $usuario->getRoleNames()->first() }}</span>
+                            </span>
+                        </button>
+                        <div x-show="abierto" x-cloak class="absolute right-0 mt-2 w-52 rounded-xl border border-gray-200 bg-white p-2 shadow-lg">
+                            <a href="{{ route('perfil') }}" class="enlace-menu">Mi perfil</a>
+                            <a href="{{ route('password.cambiar') }}" class="enlace-menu">Cambiar contraseña</a>
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button class="enlace-menu w-full cursor-pointer text-error-700">Cerrar sesión</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </header>
 
-                init() {
-                    const savedState = localStorage.getItem('sidebarExpanded');
-                    if (window.innerWidth >= 1280) {
-                        this.isExpanded = savedState === null ? true : savedState === 'true';
-                    } else {
-                        this.isExpanded = false;
-                    }
-                    this.isMobileOpen = false;
-
-                    window.addEventListener('resize', () => {
-                        this.handleResize();
-                    });
-                },
-
-                handleResize() {
-                    if (window.innerWidth < 1280) {
-                        if (this.isMobileOpen) {
-                             this.isMobileOpen = false;
-                        }
-                    } else {
-                        this.isMobileOpen = false;
-                        const savedState = localStorage.getItem('sidebarExpanded');
-                        this.isExpanded = savedState === null ? true : savedState === 'true';
-                    }
-                },
-
-                toggleExpanded() {
-                    this.isExpanded = !this.isExpanded;
-                    this.isMobileOpen = false;
-                    
-                    if (window.innerWidth >= 1280) {
-                        localStorage.setItem('sidebarExpanded', this.isExpanded);
-                    }
-                },
-
-                toggleMobileOpen() {
-                    this.isMobileOpen = !this.isMobileOpen;
-                },
-
-                setMobileOpen(val) {
-                    this.isMobileOpen = val;
-                },
-
-                setHovered(val) {
-                    if (window.innerWidth >= 1280 && !this.isExpanded) {
-                        this.isHovered = val;
-                    }
-                }
-            });
-        });
-    </script>
-
-    <!-- Apply dark mode immediately to prevent flash -->
-    <script>
-        (function() {
-            const savedTheme = localStorage.getItem('theme');
-            const isDark = savedTheme === 'dark';
-            if (isDark) {
-                document.documentElement.classList.add('dark');
-                document.documentElement.setAttribute('data-color-scheme', 'dark');
-            } else {
-                document.documentElement.classList.remove('dark');
-                document.documentElement.setAttribute('data-color-scheme', 'light');
-            }
-        })();
-    </script>
-</head>
-
-<body>
-
-
-
-    <div class="min-h-screen xl:flex sidebar-expanded" x-data :class="{ 'sidebar-expanded': $store.sidebar.isExpanded || $store.sidebar.isHovered || $store.sidebar.isMobileOpen }">
-        @include('layouts.backdrop')
-        @include('layouts.sidebar')
-
-        {{-- transition-all duration-300 ease-in-out --}}
-        <div class="flex-1 min-w-0 ml-0 ltr:xl:ml-[90px] rtl:xl:ml-0 rtl:xl:mr-[90px] [.sidebar-expanded_&]:ltr:xl:ml-[290px] [.sidebar-expanded_&]:rtl:xl:ml-0 [.sidebar-expanded_&]:rtl:xl:mr-[290px] transition-all duration-300 ease-in-out">
-            <!-- app header start -->
-            @include('layouts.app-header')
-            <!-- app header end -->
-            <div class="p-4 mx-auto max-w-(--breakpoint-2xl) md:p-6">
+            <main class="mx-auto max-w-(--breakpoint-2xl) space-y-5 p-4 md:p-6">
+                <h1 class="text-xl font-semibold">{{ $title ?? '' }}</h1>
+                <x-app.alertas />
                 @yield('content')
-            </div>
+            </main>
         </div>
-
+        <x-app.confirmar />
     </div>
-
-</body>
-
-@stack('scripts')
-
-</html>
+@endsection
