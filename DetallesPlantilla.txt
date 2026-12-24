@@ -1,0 +1,342 @@
+**** Explicacion de Implementacion
+
+***** SISTEMA WEB MATRICULA - MODULOS
+
+El proyecto actual del Sistema de Matriculas esta creado en Laravel 10, plantilla Laravel-AdminLTE y
+MySQL, quiero transformarlo desde cero completamente a un sistema moderno, profesional y optimizado
+usando esta plantilla de Tailadmin Laravel.
+
+Proyecto Viejo: matricula.clia.academy
+Proyecto Nuevo: clia-laravel-main
+BD: Mysql | puedes ajustar directamente las migraciones si se da el caso, pero ten en cuenta que los datos
+de la bd actuales los debo migrar o usar la misma bd actual, pero si crearas nuevas migraciones o alteraras
+columnas actuales entonces debere usar esta nueva bd y migrar los datos de la bd actual a esta.
+
+IMPLEMENTARAS MODULO X MODULO, Y EN CADA MODULO HARAS PRUEBA DE TODO DE ESE MODULO EN EL QUE ESTAS
+TRABAJANDO, EL PROYECTO matricula.clia.academy NO LO TOCARAS ES SOLO PARA ANALIZARLO COMPLETAMENTE PARA
+REPLICAR PERO DE FORMA PROFESIONAL, OPTIMIZADA, MEJORADA CORRECTA TODO EN EL PROYECTO NUEVO clia-laravel-main
+
+
+- Implementaras los Observers de manera profesional y correcta
+- Revisa los archivos de configuracion de esta plantilla para que sepas todas las tecnologias y versiones usadas.
+- Revisa las migraciones hay campos string que no tienen limite de caracteres y demas, estas puedes arreglarlas directamente
+en la migracion.
+
+Deberas analizar cada modulo y construir en el nuevo proyecto este modulo de manera
+profesional, optimizada, correcta.
+
+-- En Cada modulo implementado debes hacer pruebas asegurandote de que funcione todo correctamente antes
+de pasar a otro modulo, si el modulo es de insercion/edicion debes hacer pruebas de estas acciones.
+
+-- Configura la configuracion e implementacion del envio de correo igual al sistema actual clia.academy.
+
+Colores Diseño Sistema Mejorado
+#3D9DAB -> verde celeste
+#E0B92D -> amarillo mostaza
+#fff -> background de formularios
+--- NO ABUSES DE LOS COLORES, NI SOBRECARGES EL SISTEMA DE COLORES, MANTENLO SIMPLE
+
+---- LA PLANTILLA OFRECE COMPONENTES DEL FRONTEND Y BACKEND PERO NO TIENE NADA CONFIGURADO,
+DEBERAS CONFIGURAR TODO COMPLETAMENTE EN BACKEND Y FRONTEND.
+
+---- SI LAS RUTAS DEL BACKEND Y FRONTEND NO ESTA CONFIGURADAS CORRECTAMENTE, LA ARREGLARAS
+Y LAS REESTRUCTURARAS CORRECTAMENTE.
+
+
+MODULO 1. Login
+-- ESTRUCTURAR EL LOGIN CORRECTAMENTE Y COMPLETAMENTE
+-- Reforzar Seguridad en el Login
+-- Eliminar casilla 'Recordarme'
+-- Revisar que no se permita inyecciones de ningun tipo ni vulnerabilidad
+-- No implementes cosas complicadas, solo cosas simples pero seguras.
+
+MODULO 2. Dashboard
+Solo Admin:
+-- Dashboard Moderno con graficas reales importantes (Libreria ApexCharts)
+"apexcharts": "^4.1.0", "react-apexcharts": "^1.7.0",
+-- Estas secciones se dejaran pero se mejoraran:
+ - Tabla Ultimos Formularios (Pendientes de Aprobación)
+ - Tabla Ultimos de Matrícula
+ - Informativo - Proceso de Matrícula de Estudiantes
+ - Anuncios
+
+---- Eliminar esto: Crecimiento de 6% 😎 este año.
+---- Usuarios, Pruebas, Formularios, Matriculados (revisar logica y arreglar conteo y obtencion de datos)
+
+--- EN EL DASHBOARD PODRAS AGREGAR MAS COSAS QUE RECOMIENDAS REALMENTE IMPORTANTE
+--- REVISA LOS OBSERVERS, MAILS, LISTENERS, CONTROLLERS, EVENTOS, POLICIES, ETC.. TODO DEL PROYECTO ANTERIOR
+
+Solo Usuario:
+El usuario solo puede ver del dashboard las secciones de Anuncios, banner de logo clia y Informativo de
+Proceso de Matrícula de Estudiantes.
+
+
+MODULO 3. Notificaciones
+-- Mejorar y Optimizar estructura. Hacerlo de forma profesional y optimizada.
+
+
+MODULO 4. Usuarios, Roles y Permisos.
+-- Estructurar correctamente, de forma profesional y optimizada.
+-- Mejorar de forma profesional el envio de credenciales mediante correo al crear usuario.
+-- Reforzar seguridad a la hora de crear la contraseña, Implementar cambio de contraseña
+cuando es primer inicio de sesion en el login, al iniciar sesion por primera vez se redirigira
+el login al formulario de cambio de contraseña.
+-- se debe implementar formateo de contraseña o sea desde admin crear nueva pantalla/modulo
+para resetearla la clave a un usuario.
+
+
+Solo Admin:
+ - Lista de Usuarios
+ - Paginar tabla
+ - Mostrar nueva columna 'Año Matriculado'
+ - Debe mostrar los ultimos usuarios creados de primero
+ - Columna Nombre, mostrar nombre completo del estudiante
+ - Filtros Nuevos: Año Matriculado, filtro por nombre, filtros entre periodo de fechas
+ - Permite exportar listado en excel, pdf y/o imprimir mediante web
+ - Reestablecer Contraseña
+ - Mantener creacion de Contraseña como esta estructurada actualmente
+   primerNombre + primerApellido + lubich$ + anioActual
+
+-- Quitar links del sidebar 'Lista de Roles', 'Lista de Permisos' o sea no mostrar.
+-- NO SE CREARA NUEVO, ROL NI NUEVOS PERMISOS. TODOS LOS PERMISOS Y ROLES SE DEFINEN ANTES DE
+PONER EN PRODUCCION. Y SOLO SERAN 2: Administrador, Estudiante
+-- Un usuario solo tendra un solo Rol, no podra tener mas de 1.
+-- Un usuario administrador no se podra cambiar su propio Rol.
+
+
+MODULO 5. Pruebas Psicológicas
+-- Mejorar y Optimizar estructura. Hacerlo de forma profesional y optimizada.
+
+Componentes Actuales:
+del Lado del Admin:
+ - Lista de Pruebas Psicológicas
+ - Boton Editar Modal en tabla para subir/almacenar prueba pdf.
+ - Paginar tabla
+ - Mostrar nueva columna 'Año'
+ - Nueva opcion 'Desactivar' al lado de editar
+ - Columna Nombre, mostrar nombre completo del estudiante
+ - Filtros actual: Grado
+ - Filtros Nuevos: Año, filtro por nombre
+ - Subir prueba psicologica PDF y agregar comentario
+
+del Lado del Usuario:
+ - Visualizar el PDF Y/O descargar cuando este disponible.
+ - Prueba Psicológica Información de Matrícula:
+ Estimado usuario, una vez disponible la prueba psicológica, deberá acudir al colegio para firmar el contrato de Servicios Educativos y entregar los documentos físicos del estudiante. Gracias por su comprensión.
+
+Nombre del estudiante
+Grado matriculado del estudiante
+Comentario: Comentario que coloca el administrador.
+
+
+
+
+***  MODULO 6. Firma de Contratos Educativos
+-- Pantalla Admin: Cuando el usuario realiza una accion y pasa a otro paso, el admin debe
+decide si Habilitar el Formulario para que el usuario rellene y envie los datos requeridos.
+
+* Lista de Contratos Educativos
+
+Solo Admin:
+ - Lista de Contratos Educativos
+ - Boton Editar Modal en tabla para Habilitar Formulario.
+ - Paginar tabla
+ - Mostrar nueva columna 'Año'
+ - Nueva opcion 'Desactivar' al lado de editar
+ - Columna Nombre, mostrar nombre completo del estudiante
+ - Filtros actual: Grado
+ - Filtros Nuevos: Año, filtro por nombre
+
+del Lado del Usuario: cuando el admin habilita el formulario, se le da acceso o se habilita el
+boton o formulario para poder rellenarse, mientras no tenga este permiso el formulario no se
+puede completar.
+
+
+
+
+***  MODULO 7. Lista de Formularios - Formularios pendientes de aprobación.
+
+Pantalla Admin:
+En este modulo/pantalla se muestran todos los usuarios que han enviado el formulario de matricula.
+-- Mejorar y Optimizar estructura. Hacerlo de forma profesional y optimizada.
+-- Implementar Filtros adicionales importantes
+-- Mejorar Pantalla
+
+
+
+
+del Lado del Usuario:
+- Si no esta habilitado el formulario, se le muestra otro mensaje que un no esta habilitado.
+
+- Si el formulario ya esta habilitado se muestra este mensaje: Estimado usuario, antes
+de finalizar el formulario, en el último paso se le solicitará adjuntar el comprobante de
+pago de matrícula. Sin este comprobante, no podrá completar el envío del formulario.
+Agradecemos su comprensión.
+
+Cuando el usuario envia el formulario de matricula lo redirige a otra pantalla.
+
+
+
+MODULO 8. Lista de Matriculados
+Esta pantalla permite ver el listado de todos los usuarios que ya han pasado por todos pasos
+y se han matriculado exitosamente. en esta pantalla se puede descargar pdf, excel o imprimir.
+-- Mejorar y Optimizar estructura. Hacerlo de forma profesional y optimizada.
+-- Implementar Filtros adicionales importantes
+-- Mejorar Pantalla
+
+Solo Admin:
+ - Lista de Estudiantes Matriculados
+ - Boton Ver (redirige a Información de Matriculados - vista completa del formulario).
+ - Paginar tabla
+ - Mostrar nueva columna 'Año'
+ - Solo mostrar los matriculados para el año entrante siguiente
+ - Columna Nombre, mostrar nombre completo del estudiante
+ - Filtros actual: Grado
+ - Filtros Nuevos: Año, filtro por nombre
+ - Permite exportar en excel, pdf y/o imprimir mediante web
+
+
+
+
+MODULO 9. Estados de los Usuarios: Entrevistados, Pruebas, Formularios, Matriculados
+Esta pantalla permite ver en que paso se encuentra cada usuario
+-- Mejorar y Optimizar estructura. Hacerlo de forma profesional y optimizada.
+-- Implementar Filtros adicionales importantes
+-- Mejorar Pantalla
+-- Arreglar, Mejorar Logica de los conteos, obtencion de datos
+
+Solo Admin:
+ - Lista de Estados de los Usuarios
+ - Paginar tabla
+ - Mostrar nueva columna 'Año Matriculado'
+ - Solo mostrar los matriculados para el año entrante siguiente (o sea los de años anteriores
+no se pueden mostrar en la lista o mostrar todo pero mostrar de primero los del año nuevo entrante)
+ - Columna Nombre, mostrar nombre completo del estudiante
+ - Filtros actual: Grado
+ - Filtros Nuevos: Año, filtro por nombre
+ - Segun los filtros colocados los cards deben cambiar su valor
+
+
+
+
+
+MODULO 10. Comprobantes de Pagos
+Esta pantalla permite ver y descargar los comprobantes de pago enviados por los usuario cuando
+completan el formulario de matricula.
+-- Mejorar y Optimizar estructura. Hacerlo de forma profesional y optimizada.
+-- Implementar Filtros adicionales importantes
+-- Mejorar Pantalla
+
+
+Solo Admin:
+ - Lista de Comprobantes de Pagos
+ - Paginar tabla
+ - Mostrar nueva columna 'Año Matriculado'
+ - Inicialmente Mostrar Solamente los comprobantes de pagos mas recientes de los matriculados del año entrante,
+los demas comprobantes no se mostraran pero si se filtra por año se deben mostrar.
+ - Columna Nombre, mostrar nombre completo del estudiante
+ - Filtros Nuevos: Año Matriculado, filtro por nombre, filtros entre periodo de fechas
+ - Segun los filtros colocados los cards deben cambiar su valor
+ - Permite exportar listado en excel, pdf y/o imprimir mediante web
+ - Permite visualizar y/o descargar comprobante.
+
+
+
+
+MODULO 11. Informativo - Verano de Primer Ingreso
+Este modulo es informativo, permite subir y editar imagenes/archivos para mostrar las
+informaciones del curso de verano, desde el modulo admin se suben y editan las imagenes/archivos
+y desde el modulo usuario solo ven esta informacion.
+-- Mejorar y Optimizar estructura. Hacerlo de forma profesional y optimizada.
+-- Implementar Filtros adicionales importantes
+-- Mejorar Pantalla
+--- Quizas se cree un nuevo modulo dentro del sistema para este modulo de verano.
+
+
+Solo Admin:
+ - Visualizar, Crear, Editar, Subir Informativo PDF de los cursos de verano para cada grado.
+ - Paginar tabla
+
+
+Solo Usuario:
+ - Visualizar Informativo de Verano de Primer Ingreso
+ - Imprimir Informativo de Verano de Primer Ingreso de PreKinder, Kinder, 1ro & 2do
+
+
+
+
+MODULO 12. Mensajería
+Este modulo de mensajeria, permite a los usuarios comunicarse con los administradores.
+--- Tambien se usa cuando un usuario inicia sesion por primera vez para darle la bienvenida
+y demas.
+-- Mejorar y Optimizar estructura. Hacerlo de forma profesional y optimizada.
+-- Implementar Filtros adicionales importantes
+-- Mejorar Pantalla
+-- Implementar Nuevo paquete de mensajeria en caso de haber alguno mejor y mas optimizado
+
+-- SE ENVIA NUEVO MENSAJE AUTOMATICO CUANDO
+ - MENSAJE DE BIENVENIDA
+ - PRUEBA PSICOLOGICA DISPONIBLE
+ - FORMULARIO YA ESTA DISPONIBLE
+
+---- EN MI PROYECTO ANTERIOR TENGO UN PAQUETE INSTALADO PARA LA MENSAJERIA, REVISALO E INSTALA EL MISMO
+SI ESTA VERSION DE ESTE PROYECTO LO SOPORTA, SINO ACTUALIZA EL PAQUETE DE MENSAJERIA PARA USAR EN LARAVEL
+12 Y ACTUALIZA LOS MODELOS Y DEMAS E INSTALA TODO EN ESTE PROYECTO Y ARREGLA LAS MIGRACIONES SI ES EL caso
+ESTAS MIGRACIONES SI PUEDES ALTERARLAS Y REESTRUCTURARLAS A TU FORMA RECOMENDADA.
+
+MODULO 13. Documentos Requeridos del Estudiante
+Esta pantalla la visualiza el usuario y contiene todas las informaciones requeridas para
+matricular un estudiante, se puede descargar el pdf y tambien imprimir web.
+Actualmente esta informacion esta escrita manualmente, pero quiero crear un modulo de la parte
+del administrador para que el admin pueda cambiar cualquier informacion ya no usada o nueva,
+entonces si algo quiere cambiarse se debe entrar al backend y volver subir el proyecto.
+
+- Documentos Requeridos del Estudiante (puede cambiar)
+- Información Bancaria (puede cambiar)
+- Costo de Matrícula (puede cambiar)
+--- NUEVO MODULO REEMPLAZAR INFORMACION MANUAL POR INFORMACION EDITABLE POR ADMIN
+
+
+
+
+MODULO 14 (Nuevo Modulo): Cambio de Logos. En el sistema tengo alrededor de 2-3 logos que uso en el sistema
+entero, si cambio un logo debo ir a cada pantalla y cambiarle manualmente la ruta nueva.
+
+
+- Estructurar toda la plantilla Para ser usada como sistema
+- Estructurar correctamente de forma profesional todas las rutas del frontend
+- Estructurar/Configurar Login, colocar como pantalla inicial (pagina principal)
+ - Solo permitir acceso si credenciales son correctas
+ - Mostrar pagina inicial despues de acceso correcto segun Rol
+
+- Cuando cierro el sidebar Menu y paso el mouse por el sidebarMenu el menu abre y cierra,
+Eliminar esta accion js, el sidebAR menu solo abrira o cerrara si se presiona el boton.
+
+- Configurar Notificaciones correctamente y completamente tanto en backend como en frontend.
+
+- Transformar todo al español
+- Mantener Modulo de Calendario
+- Reemplazar todos los links del sidebar por los links correctos del sistema
+- Crear todos los Formularios
+- Pantalla/Modulo Perfil se usuario se mantendra
+- Ajusta/Estructura el Dashboard del admin a segun el sistema de matricula, solo usa graficas, datos reales importantes.
+- Elimina el Language, se mantendra todo el español.
+
+
+- [ ] Opcion para cambiar logo directamente en frontend actualmente esta fijo
+- [ ] Filtros en cada lista
+- [ ] Mostrar Nombres completos en todas las listas y modals
+- [ ] Mostrar año escolar y filtros de año escolar
+- [ ] Desactivar usuarios que terminaron y no terminaron el proceso. Posibilidad de inactivar en cualquier estado pendiente. Tambien opcion para eliminar usuario/estudiante si se elimina se le deben eliminar todos sus datos y archivos, imagenes de las carpetas storage etc.. todo se elimina de ese usuario.
+- [ ] En tablas, conteos, dashboard solo mostrar/contabilizar usuarios/estudiantes activos
+- [ ] Implementar permisos correctamente y solo mostrarles a los usuarios las pantallas y opciones a los que pueden acceder.
+- [ ] No usar los colores dados en todas partes mantener un equilibro no quiero el sistema cargado de mezclas y/o combinaciones de colores. El background color de cada pantalla y/o formulario debe ser blanco igual el sidebar menu debe ser blanco.
+- [ ] Si el sistema no tiene implementado Jobs no lo implementes.
+- [ ] Optimiza y reestructura de forma profesional pero tampoco sobrecompliques las cosas
+- [ ] Las bd ya esta creada si necesitas crear un nuevo campo para una tabla añadelo como migracion add
+- [ ] Dashboard con filtros por año, periodo de fechas, grados. Mientras se seleccione cada filtro y se vayan añadiendo mas, toda la data del dashboard: tablas, graficas, etc deberan actualizarse a segun los filtros colocados.
+- [ ] Arreglar la parte de los estados de los estudiantes. Arreglar logica
+
+IMPORTANTE:
+- CUALQUIER PREGUNTA O DUDA QUE NO SEPAS COMO CONTINUAR O PROCESAR, HAZME LA PREGUNTA Y TE DIRE COMO DEBES RESOLVER.
+- CUALQUIER COSA QUE SE ME HAYA OLVIDADO DECIRTE O TOMAR EN CUENTA, TOMALA TU EN CUENTA E IMPLEMENTA
