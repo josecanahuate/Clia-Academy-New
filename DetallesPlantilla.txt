@@ -6,6 +6,22 @@ El proyecto actual del Sistema de Matriculas esta creado en Laravel 10, plantill
 MySQL, quiero transformarlo desde cero completamente a un sistema moderno, profesional y optimizado
 usando esta plantilla de Tailadmin Laravel.
 
+El sistema de matricula es un sistema que permite a los padres de los estudiantes matricular a sus hijos(estudiantes)
+mediante esta plataforma siguiendo varios pasos. 
+
+1er Paso: el/los padres se dirigen al colegio a inscribir al estudiante 
+2do Paso: cuando el administrador da el visto bueno, se crea el usaurio/acceso para el estudiante
+3er Paso: El estudiante acude a una prueba psicologica 
+4to Paso: cuando la prueba psicologica ya disponible para el administrador, este la sube al sistema en el usuario del estudiante contemplado.
+y a este estudiante le llega el correo/mensaje mensajeria dentro de la misma plataforma de que la prueba psicologica esta disponible y que puede descargarla y/o visualizarla.
+5to Paso: Si la prueba psicologica el estudiante la pasa o no, el admin da el visto bueno si lo acepta en el colegio o no.
+si acepta al estudiante entonces le pide a los padres que vayan al colegio a firmar contrato, cuando firman contrato, entonces el 
+administrador habilita el formulario de matricula. entonces los padres del estudiante firman contrato y adjuntan 
+comprobante de pago, cuando completan todo entonces envian el formulario. despues el admin revisa los formualarios 
+enviados por padres, lo lee detenidamente cada informacion y entonces ya termina el proceso, el estudiante queda matriculado.
+si falta algun papel o datos por parte de los padres, entonces el administrador se los pide a traves de la mensajeria o directamente por telefono.
+
+
 Proyecto Viejo: matricula.clia.academy
 Proyecto Nuevo: clia-laravel-main
 BD: Mysql | puedes ajustar directamente las migraciones si se da el caso, pero ten en cuenta que los datos
@@ -15,6 +31,11 @@ columnas actuales entonces debere usar esta nueva bd y migrar los datos de la bd
 IMPLEMENTARAS MODULO X MODULO, Y EN CADA MODULO HARAS PRUEBA DE TODO DE ESE MODULO EN EL QUE ESTAS
 TRABAJANDO, EL PROYECTO matricula.clia.academy NO LO TOCARAS ES SOLO PARA ANALIZARLO COMPLETAMENTE PARA
 REPLICAR PERO DE FORMA PROFESIONAL, OPTIMIZADA, MEJORADA CORRECTA TODO EN EL PROYECTO NUEVO clia-laravel-main
+
+-- Arregla las migraciones para que se migren correctamente. Las migraciones del paquete de mensajeria daran
+error asi que debes arreglarlas o desactivarlas por el momento.
+
+-- Deberas crear un usuarioSeeder para hacer pruebas de login y demas.
 
 
 - Implementaras los Observers de manera profesional y correcta
@@ -102,6 +123,9 @@ Solo Admin:
 PONER EN PRODUCCION. Y SOLO SERAN 2: Administrador, Estudiante
 -- Un usuario solo tendra un solo Rol, no podra tener mas de 1.
 -- Un usuario administrador no se podra cambiar su propio Rol.
+
+--- CUANDO SE CREA AL USUARIO SE ENVIO UN CORREO USANDO UNA PLANTILLA PREDEFINIDA 
+ESTA PLANTILLA PUEDES MEJORARLA O USAR LA MISMA.
 
 
 MODULO 5. Pruebas Psicológicas
@@ -340,3 +364,4 @@ Eliminar esta accion js, el sidebAR menu solo abrira o cerrara si se presiona el
 IMPORTANTE:
 - CUALQUIER PREGUNTA O DUDA QUE NO SEPAS COMO CONTINUAR O PROCESAR, HAZME LA PREGUNTA Y TE DIRE COMO DEBES RESOLVER.
 - CUALQUIER COSA QUE SE ME HAYA OLVIDADO DECIRTE O TOMAR EN CUENTA, TOMALA TU EN CUENTA E IMPLEMENTA
+

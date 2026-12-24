@@ -2,46 +2,34 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\Facades\Blade;
+use App\Models\FormularioMatricula;
+use App\Models\Permission;
+use App\Models\Prueba;
+use App\Models\User;
+use App\Observers\FormularioObserver;
+use App\Observers\PruebaObserver;
+use App\Observers\UserObserver;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Validation\Rules\Password;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
-    public function register(): void
-    {
-        //
-    }
+    public function register(): void {}
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        // Force HTTPS in production
-        if (config('app.env') === 'production') {
+        if ($this->app->environment('production')) {
             URL::forceScheme('https');
         }
 
-        // Blade Component Aliases for main feature modules
-        Blade::anonymousComponentPath(resource_path('views/components/main/dashboard'), 'dashboard');
-        Blade::anonymousComponentPath(resource_path('views/components/main/dashboard/finance'), 'finance');
-        Blade::anonymousComponentPath(resource_path('views/components/main/dashboard/hr'), 'hr');
-        Blade::anonymousComponentPath(resource_path('views/components/main/dashboard/logistics'), 'logistics');
-        Blade::anonymousComponentPath(resource_path('views/components/main/dashboard/sales'), 'sales');
-        Blade::anonymousComponentPath(resource_path('views/components/main/dashboard/ai'), 'ai-dashboard');
-        Blade::anonymousComponentPath(resource_path('views/components/main/ai-assistant'), 'ai');
-        Blade::anonymousComponentPath(resource_path('views/components/main/e-commerce'), 'ecommerce');
-        Blade::anonymousComponentPath(resource_path('views/components/main/forms'), 'form');
-        Blade::anonymousComponentPath(resource_path('views/components/main/profile'), 'profile');
-        Blade::anonymousComponentPath(resource_path('views/components/main/tables'), 'tables');
-        Blade::anonymousComponentPath(resource_path('views/components/main/task'), 'task');
-        Blade::anonymousComponentPath(resource_path('views/components/main/pages/faq'), 'faq');
-        Blade::anonymousComponentPath(resource_path('views/components/main/pages/file-manager'), 'file-manager');
-        Blade::anonymousComponentPath(resource_path('views/components/main/pages/pricing-tables'), 'pricing');
-        Blade::anonymousComponentPath(resource_path('views/components/main/pages/integrations'), 'integration');
+        config(['permission.models.permission' => Permission::class]);
+        Carbon::setLocale('es');
+        Password::defaults(fn () => Password::min(6));
+
+        User::observe(UserObserver::class);
+        Prueba::observe(PruebaObserver::class);
+        FormularioMatricula::observe(FormularioObserver::class);
     }
 }
