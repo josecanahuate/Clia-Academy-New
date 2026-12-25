@@ -9,8 +9,11 @@
                 <p>Grado: {{ $usuario->grado?->nombre_grado ?? '—' }}</p>
                 <p>Año a matricular: {{ $usuario->anio_matricula ?? '—' }}</p>
             @endunless
-            <a href="{{ route('password.cambiar') }}" class="btn btn-secundario">Cambiar contraseña</a>
+            @if ($usuario->esAdministrador())
+                <a href="{{ route('password.cambiar') }}" class="btn btn-secundario">Cambiar contraseña</a>
+            @endif
         </section>
+
 
         <form method="POST" action="{{ route('perfil.update') }}" class="tarjeta grid gap-4 sm:grid-cols-2 lg:col-span-2" data-en-linea>
             @csrf @method('PATCH')
@@ -20,7 +23,7 @@
             @endif
             <x-app.campo nombre="email" etiqueta="Correo" tipo="email" :valor="$usuario->email" required maxlength="150" />
             <x-app.campo nombre="telefono" etiqueta="Teléfono" :valor="$usuario->telefono" required maxlength="20" />
-            <x-app.campo nombre="current_password" etiqueta="Contraseña actual (para confirmar)" tipo="password" required autocomplete="current-password" />
+            {{-- <x-app.campo nombre="current_password" etiqueta="Contraseña actual (para confirmar)" tipo="password" required autocomplete="current-password" /> --}}
             <div class="sm:col-span-2"><button class="btn btn-primario">Guardar cambios</button></div>
         </form>
     </div>

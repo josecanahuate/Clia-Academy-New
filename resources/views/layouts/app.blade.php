@@ -85,7 +85,6 @@
                         </button>
                         <div x-show="abierto" x-cloak class="absolute right-0 mt-2 w-52 rounded-xl border border-gray-200 bg-white p-2 shadow-lg">
                             <a href="{{ route('perfil') }}" class="enlace-menu">Mi perfil</a>
-                            <a href="{{ route('password.cambiar') }}" class="enlace-menu">Cambiar contraseña</a>
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
                                 <button class="enlace-menu w-full cursor-pointer text-error-700">Cerrar sesión</button>

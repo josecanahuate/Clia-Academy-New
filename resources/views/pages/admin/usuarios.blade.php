@@ -19,7 +19,7 @@
     </div>
 
     <x-app.tabla :paginador="$usuarios">
-        <thead><tr><th>Nombre completo</th><th>Correo</th><th>Grado</th><th>Año matriculado</th><th>Rol</th><th>Acceso</th><th>Creado</th><th>Acciones</th></tr></thead>
+        <thead><tr><th>Nombre completo</th><th>Correo</th><th>Grado</th><th>Año M.</th><th>Rol</th><th>Acceso</th><th>Creado</th><th>Acciones</th></tr></thead>
         <tbody>
             @forelse ($usuarios as $u)
                 @php $propio = $u->is(auth()->user()); @endphp
